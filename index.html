@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>200만원 로또 선물이 도착했어요</title>
+
+  <!-- 카카오톡 링크 공유(Open Graph) 미리보기 설정 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="200만원 로또 선물이 도착했어요" />
+  <meta property="og:description" content="10분마다 200만원 당첨자를 뽑아요." />
+  <meta property="og:image" content="https://본인아이디.github.io/저장소명/og-card.png" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:url" content="https://본인아이디.github.io/저장소명/" />
+
+  <!-- 카카오 JavaScript SDK -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
+
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #191f28;
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 20px 28px;
+      background-color: #ffffff;
+    }
+
+    /* 상단 네비게이션 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+      margin-bottom: 12px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      padding: 8px 8px 8px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      color: #191f28;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #4e5968;
+    }
+
+    .nav-links span {
+      cursor: pointer;
+    }
+
+    /* 메인 타이틀 & 타이머 배지 */
+    .header-section {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .prize-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #191f28;
+      margin-bottom: 14px;
+    }
+
+    .prize-title .highlight {
+      color: #3182f6;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #f2f4f6;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4e5968;
+    }
+
+    .timer-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: #6b7684;
+    }
+
+    #countdown {
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 700;
+      color: #333d4b;
+    }
+
+    /* 내 로또 번호 그리드 */
+    .lotto-section {
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    .lotto-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b7684;
+      margin-bottom: 22px;
+    }
+
+    .lotto-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .lotto-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .row-num {
+      width: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #8b95a1;
+      text-align: center;
+      margin-right: 4px;
+    }
+
+    .ball {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #f2f4f6;
+      border: 1px solid #e5e8eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #8b95a1;
+      user-select: none;
+    }
+
+    /* 하단 영역 */
+    .bottom-section {
+      margin-top: auto;
+      padding-top: 32px;
+      text-align: center;
+    }
+
+    .ticket-promo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .promo-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333d4b;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 56px;
+      background-color: #3182f6;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .cta-button:active {
+      background-color: #1b64da;
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div>
+      <!-- 상단 네비게이션 -->
+      <nav class="top-nav">
+        <button class="back-btn" aria-label="뒤로가기">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 19L8 12L15 5" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="nav-links">
+          <!-- '안내'를 누르면 카톡 피드 카드 전송창이 열립니다 -->
+          <span onclick="shareKakaoCard()">안내</span>
+          <span>응모 내역</span>
+        </div>
+      </nav>
+
+      <!-- 상단 타이틀 & 카운트다운 -->
+      <header class="header-section">
+        <h1 class="prize-title">당첨금 <span class="highlight">100만원</span></h1>
+        <div class="timer-badge">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+          </svg>
+          <span>당첨 발표까지 <span id="countdown">06:35</span></span>
+        </div>
+      </header>
+
+      <!-- 내 로또 번호 (물음표 방울 5줄) -->
+      <section class="lotto-section">
+        <p class="lotto-label">내 로또 번호</p>
+        <div class="lotto-rows">
+          <div class="lotto-row">
+            <span class="row-num">1</span>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+          </div>
+          <div class="lotto-row">
+            <span class="row-num">2</span>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+          </div>
+          <div class="lotto-row">
+            <span class="row-num">3</span>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+          </div>
+          <div class="lotto-row">
+            <span class="row-num">4</span>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+          </div>
+          <div class="lotto-row">
+            <span class="row-num">5</span>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+            <div class="ball">?</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 하단 안내 문구 및 카카오페이 송금 버튼 -->
+    <footer class="bottom-section">
+      <div class="ticket-promo">
+        <!-- x2 티켓 아이콘 -->
+        <svg width="64" height="44" viewBox="0 0 64 44" fill="none">
+          <rect x="20" y="10" width="38" height="26" rx="5" fill="#D0E3FF"/>
+          <path d="M39 16L41.2 20.5L46.1 21.2L42.5 24.7L43.4 29.6L39 27.3L34.6 29.6L35.5 24.7L31.9 21.2L36.8 20.5L39 16Z" fill="#3182F6"/>
+          <circle cx="18" cy="14" r="11" fill="#C785F2"/>
+          <text x="18" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">×2</text>
+        </svg>
+        <p class="promo-text">어차피 안되는거 준서 용돈주는게 이득이에요</p>
+      </div>
+
+      <a
+        id="donateBtn"
+        class="cta-button"
+        href="https://qr.kakaopay.com/FO5YyAoyS"
+        target="_top"
+        rel="noopener noreferrer"
+      >
+        로또 대신 김준서 기부하기
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    // 1. 카운트다운 타이머 (06:35 시작)
+    let remainingSeconds = 6 * 60 + 35;
+    const countdownEl = document.getElementById('countdown');
+
+    setInterval(() => {
+      if (remainingSeconds <= 0) remainingSeconds = 10 * 60;
+      remainingSeconds--;
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      countdownEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    // 2. 카카오페이 송금 연결 (카카오톡 인앱 브라우저 딥링크 지원)
+    const donateBtn = document.getElementById('donateBtn');
+    donateBtn.addEventListener('click', function (e) {
+      const ua = navigator.userAgent.toLowerCase();
+      if (ua.includes('kakaotalk')) {
+        e.preventDefault();
+        window.location.href = 'kakaotalk://kakaopay/money/to/qr?qr_code=FO5YyAoyS';
+        setTimeout(() => {
+          window.location.href = 'https://qr.kakaopay.com/FO5YyAoyS';
+        }, 500);
+      }
+    });
+
+    // 3. 카카오톡 피드 카드 공유 ('응모하기' 버튼 포함 버전)
+    const KAKAO_JS_KEY = '여기에_발급받은_JAVASCRIPT_키_입력';
+    const SITE_URL = 'https://본인아이디.github.io/저장소명/';
+
+    if (window.Kakao && !Kakao.isInitialized() && KAKAO_JS_KEY !== '여기에_발급받은_JAVASCRIPT_키_입력') {
+      Kakao.init(KAKAO_JS_KEY);
+    }
+
+    function shareKakaoCard() {
+      if (!window.Kakao || !Kakao.isInitialized()) {
+        alert('카카오 개발자 콘솔에서 발급받은 JavaScript 키를 KAKAO_JS_KEY에 입력해 주세요.');
+        return;
+      }
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: '10분마다 200만원 당첨자를 뽑아요.',
+          description: '',
+          imageUrl: SITE_URL + 'og-card.png',
+          imageWidth: 800,
+          imageHeight: 800,
+          link: {
+            mobileWebUrl: SITE_URL,
+            webUrl: SITE_URL,
+          },
+        },
+        buttons: [
+          {
+            title: '응모하기',
+            link: {
+              mobileWebUrl: SITE_URL,
+              webUrl: SITE_URL,
+            },
+          },
+        ],
+      });
+    }
+  </script>
+</body>
+</html>
