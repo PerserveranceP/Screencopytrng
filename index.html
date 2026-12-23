@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>산타가 되어 선물 주고받아요</title>
+
+  <!-- 카카오톡 링크 미리보기 (Open Graph) - API 없이 동작 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="산타가 되어 선물 주고받아요" />
+  <meta property="og:description" content="최대 50만원 선물" />
+  <meta property="og:image" content="https://perserverancep.github.io/Screencopytrng/og-santa.png" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:url" content="https://perserverancep.github.io/Screencopytrng/" />
+
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #191f28;
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 24px 32px;
+      background-color: #ffffff;
+    }
+
+    /* 상단 네비게이션 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      padding: 8px 8px 8px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      color: #191f28;
+    }
+
+    /* 메인 타이틀 */
+    .header-section {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .event-badge {
+      display: inline-block;
+      background-color: #fff0f0;
+      color: #e53935;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .main-title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: #191f28;
+    }
+
+    .main-title .highlight {
+      color: #e53935;
+    }
+
+    /* 가운데 선물상자 영역 */
+    .gift-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .gift-box-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px;
+      outline: none;
+      transform-origin: center bottom;
+      transition: transform 0.1s ease;
+    }
+
+    .gift-box-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* 좌우 흔들림 애니메이션 */
+    @keyframes shakeGift {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(-9deg); }
+      30% { transform: rotate(8deg); }
+      45% { transform: rotate(-6deg); }
+      60% { transform: rotate(5deg); }
+      75% { transform: rotate(-3deg); }
+      90% { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .gift-box-btn.shaking {
+      animation: shakeGift 0.55s ease-in-out;
+    }
+
+    .tap-hint {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #8b95a1;
+    }
+
+    /* 하단 버튼 영역 */
+    .bottom-section {
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .sub-caption {
+      font-size: 14px;
+      font-weight: 600;
+      color: #4e5968;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 56px;
+      background-color: #f04452;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(240, 68, 82, 0.22);
+    }
+
+    .cta-button:active {
+      background-color: #d93644;
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 네비게이션 -->
+    <nav class="top-nav">
+      <button class="back-btn" aria-label="뒤로가기" onclick="history.back()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 19L8 12L15 5" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 상단 제목 -->
+    <header class="header-section">
+      <span class="event-badge">크리스마스 이벤트</span>
+      <h1 class="main-title">
+        산타가 되어<br />
+        <span class="highlight">준서</span>에게 선물 줘요
+      </h1>
+    </header>
+
+    <!-- 가운데 큰 선물상자 (클릭 시 좌우 흔들림) -->
+    <main class="gift-section">
+      <button id="giftBtn" class="gift-box-btn" aria-label="선물상자 흔들기">
+        <svg width="210" height="210" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 바닥 그림자 -->
+          <ellipse cx="100" cy="176" rx="64" ry="12" fill="#F2F4F6"/>
+
+          <!-- 상자 본체 -->
+          <rect x="42" y="88" width="116" height="84" rx="14" fill="#F04452"/>
+          <rect x="42" y="88" width="116" height="16" fill="#D93644" fill-opacity="0.35"/>
+
+          <!-- 상자 본체 세로 리본 -->
+          <rect x="87" y="88" width="26" height="84" fill="#FFD166"/>
+          <rect x="87" y="88" width="6" height="84" fill="#FFE299" fill-opacity="0.6"/>
+
+          <!-- 상자 뚜껑 -->
+          <rect x="34" y="64" width="132" height="28" rx="8" fill="#FF5A67"/>
+          <!-- 뚜껑 리본 -->
+          <rect x="85" y="64" width="30" height="28" rx="2" fill="#FFD166"/>
+          <rect x="85" y="64" width="7" height="28" fill="#FFE299" fill-opacity="0.6"/>
+
+          <!-- 왼쪽 리본 고리 -->
+          <path d="M98 64C98 64 78 30 56 38C40 44 48 64 72 64H98Z" fill="#FFD166"/>
+          <path d="M92 60C92 60 76 38 62 43C54 46 58 59 74 60H92Z" fill="#F4B942"/>
+
+          <!-- 오른쪽 리본 고리 -->
+          <path d="M102 64C102 64 122 30 144 38C160 44 152 64 128 64H102Z" fill="#FFD166"/>
+          <path d="M108 60C108 60 124 38 138 43C146 46 142 59 126 60H108Z" fill="#F4B942"/>
+
+          <!-- 가운데 리본 매듭 -->
+          <rect x="88" y="52" width="24" height="18" rx="7" fill="#FFCA4D"/>
+
+          <!-- 반짝이 포인트 -->
+          <path d="M32 52L34 57L39 59L34 61L32 66L30 61L25 59L30 57L32 52Z" fill="#FFD166"/>
+          <path d="M168 48L170 52L174 54L170 56L168 60L166 56L162 54L166 52L168 48Z" fill="#FF8A93"/>
+        </svg>
+      </button>
+      <p class="tap-hint">선물상자를 눌러보세요</p>
+    </main>
+
+    <!-- 하단 안내 문구 및 송금 버튼 -->
+    <footer class="bottom-section">
+      <p class="sub-caption">준서는 올해 안울었대요</p>
+      <a
+        id="santaBtn"
+        class="cta-button"
+        href="https://qr.kakaopay.com/FO5YyAoyS"
+        target="_top"
+        rel="noopener noreferrer"
+      >
+        준서에게 산타 되어주기
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    // 1. 선물상자 클릭 시 좌우 흔들림 인터랙션
+    const giftBtn = document.getElementById('giftBtn');
+    giftBtn.addEventListener('click', () => {
+      giftBtn.classList.remove('shaking');
+      void giftBtn.offsetWidth; // 애니메이션 재실행 트릭
+      giftBtn.classList.add('shaking');
+    });
+
+    // 2. 카카오페이 송금 연결 (카카오톡 인앱 브라우저 딥링크 지원)
+    const santaBtn = document.getElementById('santaBtn');
+    santaBtn.addEventListener('click', function (e) {
+      const ua = navigator.userAgent.toLowerCase();
+      if (ua.includes('kakaotalk')) {
+        e.preventDefault();
+        window.location.href = 'kakaotalk://kakaopay/money/to/qr?qr_code=FO5YyAoyS';
+        setTimeout(() => {
+          window.location.href = 'https://qr.kakaopay.com/FO5YyAoyS';
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
